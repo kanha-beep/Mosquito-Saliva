@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { @apply m-0 min-h-full bg-[#f3f0f2] font-sans; }
+  body { @apply min-h-screen overflow-hidden; }
+  button { font: inherit; }
+}
+
+@layer components {
+  .game-shell { @apply relative mx-auto h-[100svh] min-h-[560px] w-full max-w-[560px] overflow-hidden bg-[#f8f1f5] text-[#111116]; touch-action: none; }
+  .round-button { @apply absolute z-10 grid place-items-center border-0 bg-[#20243a] text-white shadow-[0_4px_8px_#56506733]; }
+  .close-button { @apply left-[22px] top-[31px] h-10 w-10 rounded-full pb-1 text-[31px] font-extralight leading-none; }
+  .pause-button { @apply right-[22px] top-[31px] h-[50px] w-[50px] rounded-xl; }
+  .photo-button { @apply right-[22px] top-[91px] h-[42px] w-[42px] rounded-xl; }
+  .sound-button { @apply right-[22px] top-[141px] h-[42px] w-[42px] rounded-xl text-[18px]; }
+  .sound-button.is-enabled { @apply bg-[#303653]; }
+  .photo-button svg { @apply h-5 w-5; }
+  .pause-icon { @apply flex gap-[5px]; }
+  .pause-icon i { @apply block h-[17px] w-[5px] rounded-sm bg-white; }
+  .play-icon { @apply ml-0.5 text-[19px]; }
+  .scoreboard { @apply absolute left-0 top-[117px] z-[2] w-full text-center; }
+  .score { @apply text-[47px] font-normal leading-none tracking-[-2px]; }
+  .score-label { @apply mt-3 text-[18px] tracking-[.2px]; }
+  .hairline { @apply absolute left-[-5%] top-[195px] h-px w-[110%] bg-[#d5ced5] opacity-75; transform: rotate(7deg); }
+  .mosquito { @apply pointer-events-none absolute z-[3] h-[46px] w-[58px]; animation: hover 1.6s ease-in-out infinite; }
+  .mosquito svg { @apply h-full w-full; }
+  .mosquito-death { @apply pointer-events-none absolute z-[4] -translate-x-1/2 -translate-y-1/2 text-[42px] font-black text-[#e62e3b] drop-shadow-[0_2px_2px_#1113]; animation: death-burst .5s ease-out forwards; }
+  .character-wrap { @apply pointer-events-none absolute bottom-[105px] left-1/2 z-[2] w-[90vw] max-w-[450px] -translate-x-1/2; }
+  /* The laser now comes directly from the open mouth. */
+  .projectile-origin { position: absolute; left: 42%; top: 55%; width: 1px; height: 1px; }
+  .bed-character { @apply block h-auto w-full; }
+  .tongue { transform-box: fill-box; transform-origin: 50% 0%; animation: tongue-life 1.15s ease-in-out infinite; }
+  .tongue-shine { animation: tongue-shine 1.15s ease-in-out infinite; }
+  .saliva { transform-box: fill-box; transform-origin: center; animation: saliva-life 1.1s ease-in-out infinite; }
+  .saliva-two { animation-delay: .35s; }
+  .aim-layer { @apply pointer-events-none absolute inset-0 z-[4] h-full w-full opacity-95; }
+  .aim-layer line { display: none; }
+  .saliva-thread { display: none; }
+  .aim-layer .saliva-aim circle { fill: #e9fcff; fill-opacity: .68; stroke: #9edce5; stroke-opacity: .8; stroke-width: .45; filter: drop-shadow(0 0 1.5px #8de8f2); }
+  .aim-layer .saliva-aim .moving-saliva { fill: #e9fcff; fill-opacity: .68; stroke: #9edce5; stroke-opacity: .8; stroke-width: .45; transform-box: fill-box; transform-origin: center; animation: spit-wobble .7s ease-in-out infinite; }
+  .aim-layer .saliva-aim .moving-saliva:nth-child(2) { animation-delay: -.12s; }
+  .aim-layer .saliva-aim .moving-saliva:nth-child(3) { animation-delay: -.24s; }
+  .aim-layer .saliva-aim .moving-saliva:nth-child(4) { animation-delay: -.36s; }
+  .aim-layer .saliva-aim .moving-saliva:nth-child(5) { animation-delay: -.48s; }
+  .aim-layer.shooting .saliva-aim { opacity: .15; }
+  .aim-layer .saliva-target { display: none; }
+  .aim-layer .saliva-bullet { fill: #e9fcff; fill-opacity: .82; stroke: #8ccfd9; stroke-width: .6; filter: drop-shadow(0 0 2px #78e6f2); transform-box: fill-box; transform-origin: center; }
+  .aim-layer .main-spit { fill: #e9fcff; fill-opacity: .9; stroke: #8ccfd9; stroke-width: .6; filter: drop-shadow(0 0 2px #78e6f2); }
+  .aim-layer .main-spit { animation: spit-burst .42s ease-out forwards; }
+  .aim-layer .main-spit-image { filter: drop-shadow(0 0 1.5px #ffffffaa); }
+  .aim-layer.hit line { stroke: #ed9b2e; }
+  .aim-layer.hit circle { fill: #ed9b2e; }
+  .aim-layer.shooting line { opacity: 0; }
+  .aim-layer.shooting .saliva-target { fill: #f28c28; }
+  .aim-layer.shooting { animation: laser-shot .42s ease-out forwards; }
+  .paused-label { @apply absolute inset-0 grid place-items-center bg-[#f8f1f588] pt-[60px] text-[18px] font-bold tracking-[4px] text-[#24243a]; }
+  .is-paused .character-wrap { @apply grayscale-[.15]; }
+}
+
+@keyframes hover { 50% { margin-top: -7px; } }
+@keyframes death-burst { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.5) rotate(0deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) rotate(90deg); } }
+@keyframes laser-shot { 0% { clip-path: inset(0 0 100% 0); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes tongue-life { 0%, 100% { transform: translateY(0) scaleY(.92); } 50% { transform: translateY(3px) scaleY(1.08); } }
+@keyframes tongue-shine { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes saliva-life { 0%, 100% { opacity: .25; transform: translateY(0) scale(.8); } 45% { opacity: 1; transform: translateY(3px) scale(1); } 100% { opacity: .1; transform: translateY(7px) scale(.55); } }
+@keyframes saliva-flow { to { stroke-dashoffset: -8; } }
+@keyframes saliva-stream-flow { 0% { stroke-dashoffset: 16; opacity: .25; } 35% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: .82; } }
+@keyframes spit-wobble { 0%, 100% { opacity: .38; transform: scale(.78, .62) rotate(-8deg); } 50% { opacity: .95; transform: scale(1.2, 1.08) rotate(8deg); } }
+@keyframes spit-burst { 0% { transform: scale(.7, .55) rotate(-10deg); opacity: .55; } 45% { transform: scale(1.18, 1) rotate(8deg); opacity: 1; } 100% { transform: scale(1, .82) rotate(0deg); opacity: .9; } }
+
+@media (min-width: 700px) { .game-shell { @apply border-x border-[#e8e1e5]; } }

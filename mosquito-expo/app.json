@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Mosquito Hunt",
+    "slug": "mosquito-hunt",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.mosquito.hunt",
+      "softwareKeyboardLayoutMode": "pan",
+      "edgeToEdgeEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "5766e23c-47b4-4824-9c13-f64ad4074ac9"
+      }
+    }
+  }
+}

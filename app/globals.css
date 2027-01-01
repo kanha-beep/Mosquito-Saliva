@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #f3f0f2; font-family: Arial, Helvetica, sans-serif; }
+body { min-height: 100vh; overflow: hidden; }
+button { font: inherit; }
+.game-shell { position: relative; width: min(100vw, 560px); height: 100svh; min-height: 560px; margin: 0 auto; overflow: hidden; background: #f8f1f5; color: #111116; touch-action: none; cursor: crosshair; }
+.round-button { position: absolute; z-index: 5; display: grid; place-items: center; border: 0; color: #fff; background: #20243a; box-shadow: 0 4px 8px #56506733; }
+.close-button { top: 31px; left: 22px; width: 40px; height: 40px; border-radius: 50%; font-size: 31px; font-weight: 200; line-height: 1; padding-bottom: 4px; }
+.pause-button { top: 31px; right: 22px; width: 50px; height: 50px; border-radius: 12px; }
+.pause-icon { display: flex; gap: 5px; } .pause-icon i { display: block; width: 5px; height: 17px; border-radius: 2px; background: #fff; }
+.play-icon { font-size: 19px; margin-left: 2px; }
+.scoreboard { position: absolute; z-index: 2; top: 117px; left: 0; width: 100%; text-align: center; }
+.score { font-size: 47px; line-height: .95; font-weight: 400; letter-spacing: -2px; }
+.score-label { margin-top: 12px; font-size: 18px; letter-spacing: .2px; }
+.hairline { position: absolute; top: 195px; left: -5%; width: 110%; height: 1px; background: #d5ced5; transform: rotate(7deg); opacity: .75; }
+.mosquito { position: absolute; z-index: 3; width: 58px; height: 46px; animation: hover 1.6s ease-in-out infinite; pointer-events: none; }
+.mosquito svg { width: 100%; height: 100%; }
+@keyframes hover { 50% { margin-top: -7px; } }
+.character-wrap { position: absolute; z-index: 2; left: 50%; bottom: 105px; width: min(75vw, 375px); transform: translateX(-50%); pointer-events: none; }
+.bed-character { display: block; width: 100%; height: auto; }
+.aim-line { position: absolute; z-index: 1; left: 50%; bottom: 245px; width: 2px; height: 42%; transform-origin: 50% 100%; transform: translateX(-50%) rotate(calc((var(--x) - 50%) * .75deg)); border-left: 4px dashed #11121a; opacity: .96; }
+.aim-line::after { content: ''; position: absolute; left: 50%; top: 0; width: 11px; height: 11px; transform: translate(-50%, -50%); border-radius: 50%; background: #15151b; }
+.aim-line.hit { border-color: #ed9b2e; } .aim-line.hit::after { background: #ed9b2e; }
+.paused-label { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 60px; color: #24243a; font-size: 18px; letter-spacing: 4px; font-weight: 700; background: #f8f1f588; }
+.is-paused .character-wrap { filter: grayscale(.15); }
+@media (min-width: 700px) { .game-shell { border-left: 1px solid #e8e1e5; border-right: 1px solid #e8e1e5; } }
